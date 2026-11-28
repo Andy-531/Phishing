@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>監理服務網 - 汽燃費逾期補繳通知</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- 頂部導覽列 (Flexbox) -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">監理</span>
+        <div class="brand-text">
+          <h1>監理服務線上繳費中心</h1>
+          <p>Motor Vehicle Driver Information Service</p>
+        </div>
+      </div>
+      <span class="menu-icon" aria-label="選單">☰</span>
+    </header>
+
+    <!-- 緊迫性警示橫幅 -->
+    <div class="urgent-banner">
+      ⚠️ 系統偵測您的車輛尚有「115年度汽燃費」逾期未繳，請於今日內完成補繳以免加徵滯納金。
+    </div>
+
+    <!-- 步驟進度條 (Flexbox) -->
+    <nav class="stepper" aria-label="繳費步驟">
+      <div class="step active" id="step-indicator-1">1. 確認欠費</div>
+      <div class="step" id="step-indicator-2">2. 線上繳納</div>
+      <div class="step" id="step-indicator-3">3. 完成結果</div>
+    </nav>
+
+    <main class="content">
+      <!-- 步驟一：欠費明細與個資核對 -->
+      <section class="card" id="section-step-1">
+        <h2 class="card-title">待繳納費用明細</h2>
+        <div class="info-grid">
+          <span class="label">通知單號</span>
+          <span class="value">MV-20261128-094</span>
+
+          <span class="label">徵收項目</span>
+          <span class="value">自用小客車汽燃費</span>
+
+          <span class="label">逾期狀態</span>
+          <span class="value danger-text">已逾期 14 日（將移送強制執行）</span>
+
+          <span class="label">應繳總金額</span>
+          <span class="value price">NT$ 4,800</span>
+        </div>
+
+        <form id="verify-form" class="form-group">
+          <label for="plate-input">車牌號碼（範例：ABC-1234）</label>
+          <input type="text" id="plate-input" placeholder="請輸入車牌號碼" required />
+
+          <label for="id-input">車主身分證字號</label>
+          <input type="text" id="id-input" placeholder="請輸入身分證字號" maxlength="10" required />
+
+          <p class="error-msg" id="step1-error"></p>
+          <button type="submit" class="btn-primary">下一步：前往線上繳費</button>
+        </form>
+      </section>
+
+      <!-- 步驟二：金融資料輸入 -->
+      <section class="card hidden" id="section-step-2">
+        <h2 class="card-title">信用卡線上快速繳納</h2>
+        <p class="sub-note">應繳金額：<strong>NT$ 4,800</strong>（免手續費）</p>
+
+        <form id="payment-form" class="form-group">
+          <label for="card-number">信用卡卡號</label>
+          <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required />
+
+          <div class="two-col-grid">
+            <div>
+              <label for="card-exp">有效期限 (MM/YY)</label>
+              <input type="text" id="card-exp" placeholder="08/29" maxlength="5" required />
+            </div>
+            <div>
+              <label for="card-cvv">背面末三碼 (CVV)</label>
+              <input type="password" id="card-cvv" placeholder="123" maxlength="3" required />
+            </div>
+          </div>
+
+          <label for="phone-input">持卡人手機號碼（接收簡訊驗證）</label>
+          <input type="tel" id="phone-input" placeholder="0912-345-678" maxlength="12" required />
+
+          <p class="error-msg" id="step2-error"></p>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="back-btn">返回上一步</button>
+            <button type="submit" class="btn-primary">確認繳費 NT$ 4,800</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 步驟三：防詐教學揭示畫面 -->
+      <section class="card alert-card hidden" id="section-step-3">
+        <div class="alert-header">
+          <span class="shield-icon">🛡️</span>
+          <h2>資安教學警示：這是一個模擬釣魚網站！</h2>
+        </div>
+        <p class="alert-desc">
+          本網頁為資安課程作業展示，<strong>並未傳送或儲存任何您剛才輸入的資料</strong>。若在真實情境遇到類似網頁，請留意以下 4 大詐騙破綻：
+        </p>
+        <ul class="clue-list">
+          <li><strong>製造恐慌字眼：</strong>使用「今日內補繳」、「移送強制執行」催促受害者失去冷靜。</li>
+          <li><strong>網址非官方網域：</strong>真正監理服務網為 <code>.gov.tw</code> 結尾，釣魚網站常使用 <code>github.io</code> 或奇怪短網址。</li>
+          <li><strong>要求直接輸入完整卡號與 CVV：</strong>官方繳費多透過正規支付閘道或超商/網銀代收，不會在簡陋表單直接索取全部金融資訊。</li>
+          <li><strong>無需登入即顯示欠費：</strong>尚未輸入完整驗證資訊前就先跳出固定金額欠費通知。</li>
+        </ul>
+        <button type="button" class="btn-primary" id="reset-btn">重新體驗流程</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>課程資安教育示範網頁｜僅供教學與防詐辨識練習使用</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
